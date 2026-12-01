@@ -34,12 +34,12 @@ jobs:
           python3 scripts/telegram.py --dry-run
           echo "date=$edition_date" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-pages-artifact@v3
-        if: github.ref == 'refs/heads/main' && vars.PAGES_ENABLED == 'true'
+        if: github.ref == 'refs/heads/main' && vars.PAGES_ENABLED != 'false'
         with:
           path: dist
 
   pages:
-    if: github.ref == 'refs/heads/main' && vars.PAGES_ENABLED == 'true'
+    if: github.ref == 'refs/heads/main' && vars.PAGES_ENABLED != 'false'
     needs: build
     runs-on: ubuntu-24.04
     timeout-minutes: 10

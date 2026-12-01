@@ -23,9 +23,8 @@ The launch kit’s original PNG is included at `site/assets/logo.png`. The build
 
 1. Merge the reviewed PR into `main`.
 2. In [Settings → Pages](https://github.com/purespacedust/nosub/settings/pages), set **Build and deployment → Source** to **GitHub Actions**.
-3. In **Settings → Secrets and variables → Actions → Variables**, add repository variable `PAGES_ENABLED` with value `true`.
-4. In **Actions → NOSUB site and daily satire → Run workflow**, select `main`. Confirm that the `pages` job succeeds and open the deployment URL shown for the `github-pages` environment. The expected project URL is https://purespacedust.github.io/nosub/.
-5. Future pushes to `main` and the daily schedule refresh the site. Remove `PAGES_ENABLED` to stop future deployments.
+3. In **Actions → NOSUB site and daily satire → Run workflow**, select `main`. Confirm that the `pages` job succeeds and open the deployment URL shown for the `github-pages` environment. The expected project URL is https://purespacedust.github.io/nosub/.
+4. Future pushes to `main` and the daily schedule refresh the site. To pause future deployments, set the Actions repository variable `PAGES_ENABLED` to `false`. Remove that variable to resume.
 
 ## Configure Telegram
 
