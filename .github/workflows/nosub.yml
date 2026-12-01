@@ -1,0 +1,72 @@
+name: NOSUB site and daily satire
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 14 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nosub-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      edition: ${{ steps.edition.outputs.date }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get install -y --no-install-recommends imagemagick fonts-dejavu-core
+      - run: python3 -m unittest discover -s tests
+      - name: Build and verify the edition
+        id: edition
+        run: |
+          edition_date="$(date -u +%F)"
+          python3 scripts/build.py --date "$edition_date"
+          python3 scripts/telegram.py --dry-run
+          echo "date=$edition_date" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main' && vars.PAGES_ENABLED == 'true'
+        with:
+          path: dist
+
+  pages:
+    if: github.ref == 'refs/heads/main' && vars.PAGES_ENABLED == 'true'
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4
+
+  telegram:
+    if: github.event_name == 'schedule' && github.ref == 'refs/heads/main' && github.run_attempt == 1 && vars.TELEGRAM_ENABLED == 'true'
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get install -y --no-install-recommends imagemagick fonts-dejavu-core
+      - name: Regenerate the same edition
+        env:
+          EDITION_DATE: ${{ needs.build.outputs.edition }}
+        run: python3 scripts/build.py --date "$EDITION_DATE"
+      - name: Publish to Telegram
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python3 scripts/telegram.py
