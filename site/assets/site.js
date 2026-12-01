@@ -8,7 +8,9 @@ async function showEdition() {
   if (!response.ok) throw new Error("Daily edition unavailable");
   const edition = await response.json();
 
-  if (edition.logo) logo.src = edition.logo;
+  if (edition.logo) {
+    logo.src = edition.logo;
+  }
   const image = document.querySelector("#meme");
   const loaded = new Promise((resolve, reject) => {
     image.addEventListener("load", resolve, { once: true });
@@ -17,6 +19,7 @@ async function showEdition() {
   image.src = edition.image;
   await loaded;
   document.querySelector("#caption").textContent = edition.headline + " " + edition.punchline;
+  document.querySelector("#launch-post").textContent = edition.launch_post;
   const date = document.querySelector("#edition");
   date.textContent = edition.date + " UTC";
   date.hidden = false;

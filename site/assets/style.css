@@ -19,7 +19,7 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
 .top, .foot { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .75rem 1.5rem; padding-block: 1.2rem; }
 .top { border-bottom: 1px solid var(--line); }
 .brand { display: inline-flex; gap: .65rem; align-items: center; font-weight: 900; text-decoration: none; }
-.brand img { max-width: 5rem; max-height: 3rem; object-fit: contain; }
+.hero-art img { display: block; width: min(100%, 12rem); height: auto; margin: 0 auto 1rem; }
 nav { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; }
 .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(15rem, 28%); gap: clamp(2rem, 5vw, 5rem); align-items: center; padding-block: clamp(3rem, 9vw, 8rem); }
 .status, .label, .receipt-title { font: 700 .875rem/1.4 ui-monospace, monospace; letter-spacing: .08em; }
@@ -39,6 +39,8 @@ h2 { font-size: clamp(2.45rem, 5vw, 5rem); }
 .daily-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 1.5rem; align-items: center; }
 .daily img { display: block; width: 100%; height: auto; }
 figcaption { margin-top: .55rem; font-weight: 650; }
+figcaption span { display: block; }
+#launch-post { margin-top: .4rem; font-weight: 500; }
 .tokenomics, .risks { padding-block: clamp(2.5rem, 7vw, 6rem); }
 .tokenomics > p:not(.label), .risks p:not(.label) { max-width: 70ch; }
 .tokenomics .label { color: var(--red); }
@@ -53,5 +55,5 @@ figcaption { margin-top: .55rem; font-weight: 650; }
 .foot { color: var(--muted); }
 @media (max-width: 47rem) {
   .hero, .daily-grid { grid-template-columns: 1fr; }
-  .receipt { max-width: 24rem; }
+  .hero-art { max-width: 24rem; }
 }

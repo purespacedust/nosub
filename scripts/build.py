@@ -9,6 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 START = date(2026, 1, 1)
+LAUNCH_POSTS = tuple(json.loads(Path(__file__).with_name("posts.json").read_text(encoding="utf-8")))
 PRODUCTS = (
     "Doorbell", "Toaster", "Office Chair", "Alarm Clock", "Kitchen Light",
     "Water Bottle", "Elevator", "Thermostat", "Parking Meter",
@@ -49,6 +50,7 @@ def edition_for(day):
         "date": day.isoformat(),
         "headline": f"{PRODUCTS[product_index]} {label}",
         "punchline": punchline,
+        "launch_post": LAUNCH_POSTS[offset % len(LAUNCH_POSTS)],
         "image": f"daily/{day.isoformat()}.png",
     }
 

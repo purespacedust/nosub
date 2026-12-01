@@ -12,7 +12,7 @@
 <body>
   <a class="skip" href="#content">Skip to content</a>
   <header class="top wrap">
-    <a class="brand" href="./"><img id="logo" alt="" hidden><span>UNSUBSCRIBE</span></a>
+    <a class="brand" href="./">UNSUBSCRIBE</a>
     <nav aria-label="Main"><a href="#daily">Daily satire</a><a href="#tokenomics">Tokenomics</a><a href="#risk">Risks</a></nav>
   </header>
   <main id="content">
@@ -23,16 +23,19 @@
         <p class="intro">UNSUBSCRIBE is a Solana meme coin project about a world where everything comes with a monthly bill.</p>
         <a class="button" href="#daily">Read today’s satire</a>
       </div>
-      <aside class="receipt" aria-label="Satirical subscription receipt">
-        <p class="receipt-title">SUBSCRIPTION RECEIPT</p>
-        <dl><div><dt>Access</dt><dd>Monthly</dd></div><div><dt>Ownership</dt><dd>None</dd></div><div><dt>Auto-renewal</dt><dd>Forever</dd></div></dl>
-        <strong>Cancel everything.</strong>
-      </aside>
+      <div class="hero-art">
+        <img id="logo" width="1024" height="1024" alt="Black payment card crossed out by a red prohibition sign" hidden>
+        <aside class="receipt" aria-label="Satirical subscription receipt">
+          <p class="receipt-title">SUBSCRIPTION RECEIPT</p>
+          <dl><div><dt>Access</dt><dd>Monthly</dd></div><div><dt>Ownership</dt><dd>None</dd></div><div><dt>Auto-renewal</dt><dd>Forever</dd></div></dl>
+          <strong>Cancel everything.</strong>
+        </aside>
+      </div>
     </section>
     <section class="daily" id="daily" aria-labelledby="daily-title">
       <div class="wrap daily-grid">
         <div><h2 id="daily-title">Your daily charge.</h2><p>Subscription satire from UNSUBSCRIBE.</p><p id="edition" class="label" hidden></p></div>
-        <figure id="daily-meme" hidden><img id="meme" width="1200" height="630" alt=""><figcaption id="caption"></figcaption></figure>
+        <figure id="daily-meme" hidden><img id="meme" width="1200" height="630" alt=""><figcaption><span id="caption"></span><span id="launch-post"></span></figcaption></figure>
         <p id="daily-status">The daily edition appears here when the site is deployed.</p>
       </div>
     </section>

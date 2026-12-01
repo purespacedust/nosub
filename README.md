@@ -13,11 +13,11 @@ python3 scripts/telegram.py --dry-run
 python3 -m http.server 8000 --directory dist
 ```
 
-Open http://localhost:8000. Use `python3 scripts/build.py --date YYYY-MM-DD` to reproduce a specific UTC edition. The generator pairs editorial templates with everyday products for 361 distinct daily headlines before cycling. The published edition is updated on each successful Pages deployment. GitHub may delay or skip scheduled runs.
+Open http://localhost:8000. Use `python3 scripts/build.py --date YYYY-MM-DD` to reproduce a specific UTC edition. The generator pairs editorial templates with everyday products for 361 distinct daily headlines before cycling. Each edition also includes one of the 30 original launch-kit posts, which rotate independently. The published edition is updated on each successful Pages deployment. GitHub may delay or skip scheduled runs.
 
 ### Original logo
 
-Put the original image, byte for byte, at `site/assets/logo.<extension>` using its original format. Supported formats are PNG, JPEG, WebP, SVG, AVIF and GIF. Keep one logo file. The build copies it directly and the header displays it at its original aspect ratio. The header uses the project name while the image is unavailable.
+The launch kit’s original PNG is included at `site/assets/logo.png`. The build copies the file byte for byte, and the homepage scales it proportionally for display.
 
 ## Enable GitHub Pages
 

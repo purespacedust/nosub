@@ -43,6 +43,7 @@ def main():
     photo = (DIST / edition["image"]).read_bytes()
     caption = (f'UNSUBSCRIBE daily satire / {edition["date"]} UTC\n\n'
                f'{edition["headline"]}\n{edition["punchline"]}\n\n'
+               f'{edition["launch_post"]}\n\n'
                f'Cancel everything.\n$NOSUB is pre-launch.\n{SITE}')
     if args.dry_run:
         print(caption)

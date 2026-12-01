@@ -19,6 +19,8 @@ class NosubTests(unittest.TestCase):
                     for index in range(count)]
         self.assertEqual(len({entry["headline"] for entry in editions}), count)
         self.assertEqual(editions[0], build.edition_for(build.START))
+        self.assertEqual(tuple(entry["launch_post"] for entry in editions[:30]), build.LAUNCH_POSTS)
+        self.assertEqual(editions[30]["launch_post"], editions[0]["launch_post"])
 
     def test_build_produces_a_png_and_preserves_original_logo_bytes(self):
         source = build.ROOT / "site"
